@@ -165,9 +165,9 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
             e.stopPropagation();
             goToSlide(currentIndex - 1);
           }}
-          className="btn-showroom-icon backdrop-blur-md absolute left-[3.5%] sm:left-[4.5%] md:left-[5.5%] lg:left-[6.5%] top-1/2 -translate-y-1/2 z-[150] w-10 h-10 md:w-12 md:h-12 rounded-full"
+          className="btn-showroom-icon backdrop-blur-md absolute left-2 sm:left-[4.5%] md:left-[5.5%] lg:left-[6.5%] top-1/2 -translate-y-1/2 z-[150] w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full"
         >
-          <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
+          <ChevronLeft className="w-[18px] h-[18px] sm:w-5 sm:h-5 md:w-6 md:h-6" />
         </button>
 
         {/* Grounded architectural floor shadow beneath the active floating card */}
@@ -201,15 +201,15 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
             const opacity = absOffset > 2 ? 0 : isActive ? 1 : absOffset === 1 ? 0.96 : 0.72;
             const zIndex = 100 - absOffset;
             const depthFilter = isActive
-              ? 'brightness(1) saturate(1.02)'
+              ? 'brightness(1) saturate(1.03)'
               : absOffset === 1
-              ? 'brightness(0.84) saturate(0.92)'
-              : 'brightness(0.68) saturate(0.8)';
+              ? 'brightness(0.88) saturate(0.92)'
+              : 'brightness(0.68) saturate(0.78)';
             const cardShadow = isActive
-              ? '0 44px 104px -18px rgba(0, 0, 0, 0.85), 0 0 64px -20px rgba(20, 120, 220, 0.42)'
+              ? '-34px 10px 68px -10px rgba(2, 6, 14, 0.92), 34px 10px 68px -10px rgba(2, 6, 14, 0.92), 0 46px 96px -18px rgba(0, 0, 0, 0.9), 0 0 42px -18px rgba(20, 120, 220, 0.28), inset 0 1px 0 rgba(190, 228, 255, 0.28), inset 0 -1px 0 rgba(0, 0, 0, 0.5)'
               : absOffset === 1
-              ? '0 32px 72px -16px rgba(0, 0, 0, 0.72), 0 0 36px -18px rgba(20, 120, 220, 0.22)'
-              : '0 22px 46px -16px rgba(0, 0, 0, 0.6)';
+              ? '0 32px 72px -16px rgba(0, 0, 0, 0.78), 0 0 28px -18px rgba(20, 120, 220, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12)'
+              : '0 22px 46px -16px rgba(0, 0, 0, 0.65)';
 
             return (
               <div
@@ -234,7 +234,11 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
                   transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
                 className={`absolute inset-0 w-full h-full rounded-2xl md:rounded-[28px] overflow-hidden transition-all duration-700 ring-1 ring-inset ${
-                  isActive ? 'ring-[#7fc4ff]/34' : 'ring-white/14'
+                  isActive
+                    ? 'ring-[#7fc4ff]/36'
+                    : absOffset === 1
+                    ? 'ring-white/15 hover:ring-white/30'
+                    : 'ring-white/10'
                 } bg-[#0b1220]`}
               >
                 {slide.image ? (
@@ -258,34 +262,59 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
                 {isActive && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-[8%] top-0 h-px z-20 bg-gradient-to-r from-transparent via-[#7fc4ff]/70 to-transparent"
+                    className="pointer-events-none absolute inset-x-[6%] top-0 h-px z-20 bg-gradient-to-r from-transparent via-[#7fc4ff]/78 to-transparent"
                   />
                 )}
 
-                {/* Sculpted surface vignette on center card / gentle depth tint on flanking cards */}
+                {/* Subtle side rim micro-shading on active card for physical glass slab thickness */}
+                {isActive && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-10"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, rgba(127, 196, 255, 0.08) 0%, transparent 4%, transparent 96%, rgba(127, 196, 255, 0.08) 100%)',
+                    }}
+                  />
+                )}
+
+                {/* Sculpted surface vignette on center card / soft top-down atmospheric depth on flanking cards */}
                 <div
                   className="absolute inset-0 pointer-events-none transition-all duration-700"
                   style={{
                     background: isActive
-                      ? 'radial-gradient(ellipse 84% 72% at 50% 50%, rgba(4, 10, 20, 0.12) 0%, rgba(4, 9, 18, 0.38) 100%)'
+                      ? 'radial-gradient(ellipse 84% 72% at 50% 50%, rgba(4, 10, 20, 0.12) 0%, rgba(4, 9, 18, 0.42) 100%)'
                       : absOffset === 1
-                      ? 'linear-gradient(180deg, rgba(8, 15, 30, 0.08) 0%, rgba(8, 15, 30, 0.22) 100%)'
-                      : 'rgba(8, 15, 30, 0.32)',
+                      ? 'linear-gradient(180deg, rgba(8, 15, 28, 0.14) 0%, rgba(6, 12, 22, 0.04) 42%, rgba(4, 8, 16, 0.3) 100%)'
+                      : 'linear-gradient(180deg, rgba(6, 10, 18, 0.38) 0%, rgba(4, 8, 16, 0.56) 100%)',
                   }}
                 />
 
-                {/* Physical cast shadow thrown by the center card onto the inner edges of flanking cards */}
+                {/* Seam-calibrated natural cast shadow + ambient occlusion thrown by the center card onto the visible face of flanking cards */}
                 {!isActive && (
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 pointer-events-none transition-opacity duration-700"
-                    style={{
-                      background:
-                        sign < 0
-                          ? 'linear-gradient(270deg, rgba(6, 12, 24, 0.62) 0%, rgba(6, 12, 24, 0.24) 28%, rgba(6, 12, 24, 0.05) 58%, rgba(6, 12, 24, 0) 100%)'
-                          : 'linear-gradient(90deg, rgba(6, 12, 24, 0.62) 0%, rgba(6, 12, 24, 0.24) 28%, rgba(6, 12, 24, 0.05) 58%, rgba(6, 12, 24, 0) 100%)',
-                    }}
-                  />
+                  <>
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 pointer-events-none transition-opacity duration-700"
+                      style={{
+                        background:
+                          sign < 0
+                            ? 'linear-gradient(270deg, rgba(2, 6, 14, 0.88) 0%, rgba(2, 6, 14, 0.78) 28%, rgba(3, 8, 18, 0.58) 46%, rgba(5, 11, 22, 0.3) 64%, rgba(7, 14, 26, 0.1) 80%, rgba(7, 14, 26, 0) 94%)'
+                            : 'linear-gradient(90deg, rgba(2, 6, 14, 0.88) 0%, rgba(2, 6, 14, 0.78) 28%, rgba(3, 8, 18, 0.58) 46%, rgba(5, 11, 22, 0.3) 64%, rgba(7, 14, 26, 0.1) 80%, rgba(7, 14, 26, 0) 94%)',
+                      }}
+                    />
+                    {/* Soft overhead directional penumbra darkening the inner-bottom quadrant near the center card */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 pointer-events-none transition-opacity duration-700"
+                      style={{
+                        background:
+                          sign < 0
+                            ? 'radial-gradient(ellipse 68% 92% at 64% 62%, rgba(2, 5, 12, 0.42) 0%, rgba(2, 5, 12, 0.14) 55%, transparent 82%)'
+                            : 'radial-gradient(ellipse 68% 92% at 36% 62%, rgba(2, 5, 12, 0.42) 0%, rgba(2, 5, 12, 0.14) 55%, transparent 82%)',
+                      }}
+                    />
+                  </>
                 )}
 
                 {/* Content Area: Container-Query Auto-Scaling Headline + Refined ENTER CTA */}
@@ -347,16 +376,16 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
             e.stopPropagation();
             goToSlide(currentIndex + 1);
           }}
-          className="btn-showroom-icon backdrop-blur-md absolute right-[3.5%] sm:right-[4.5%] md:right-[5.5%] lg:right-[6.5%] top-1/2 -translate-y-1/2 z-[150] w-10 h-10 md:w-12 md:h-12 rounded-full"
+          className="btn-showroom-icon backdrop-blur-md absolute right-2 sm:right-[4.5%] md:right-[5.5%] lg:right-[6.5%] top-1/2 -translate-y-1/2 z-[150] w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full"
         >
-          <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
+          <ChevronRight className="w-[18px] h-[18px] sm:w-5 sm:h-5 md:w-6 md:h-6" />
         </button>
       </div>
 
       {/* Minimal Architectural Slide Progress Ticks */}
       <div
         aria-label="Slide progress"
-        className="relative z-20 flex items-center justify-center gap-2 pb-1 pt-2.5 shrink-0"
+        className="relative z-20 flex items-center justify-center gap-2 pb-2 sm:pb-1 pt-2 sm:pt-2.5 shrink-0"
       >
         {BANNER_SLIDES.map((slide, idx) => {
           const isCurrent = idx === currentIndex;

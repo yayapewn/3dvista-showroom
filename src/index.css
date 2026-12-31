@@ -647,10 +647,10 @@
     box-shadow: 0 0 0 2px #7fc4ff;
   }
 
-  /* Responsive 3D CoverFlow Card Sizing (Phone 4:5 -> Tablet 4:3 -> Desktop 16:9) */
+  /* Responsive 3D CoverFlow Card Sizing (Phone tall 2:3 -> Tablet 4:3 -> Desktop 16:9) */
   .coverflow-stage-card {
-    aspect-ratio: 4 / 5;
-    width: min(82vw, 400px, calc((100dvh - 196px) * 0.8));
+    aspect-ratio: 2 / 3;
+    width: min(81vw, 390px, calc((100dvh - 148px) * 0.6667));
   }
 
   @media (min-width: 640px) {

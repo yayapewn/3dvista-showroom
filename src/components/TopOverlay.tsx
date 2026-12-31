@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronRight, ExternalLink, Menu, X } from 'lucide-react';
+import { ChevronRight, Menu, X } from 'lucide-react';
 import { BANNER_SLIDES, CategoryId } from '../data/showroomData';
 
 interface TopOverlayProps {
@@ -167,29 +167,29 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
 
   return (
     <>
-      {/* Clean Top Bar: lowered slightly for breathing room, zero divider lines */}
-      <header className="animate-exec-down fixed top-0 left-0 right-0 z-40 pointer-events-none pt-7 sm:pt-8 md:pt-10 px-[3%]">
-        <div className="flex items-center justify-between gap-4">
-          {/* Top-Left Minimal Typographic Wordmark (static, non-interactive) */}
+      {/* Clean Top Bar: balanced compact scale on mobile, airy approved layout on desktop */}
+      <header className="animate-exec-down fixed top-0 left-0 right-0 z-40 pointer-events-none pt-[max(1.1rem,env(safe-area-inset-top))] sm:pt-8 md:pt-10 px-5 sm:px-[3%]">
+        <div className="flex items-center justify-between gap-3 md:gap-4">
+          {/* Top-Left Minimal Typographic Wordmark (compact balanced ratio on mobile, unchanged on desktop) */}
           <div
             aria-label="PAIHO GROUP VIRTUAL SHOWROOM"
-            className="flex items-center gap-3 md:gap-3.5 select-none"
+            className="flex items-center gap-2.5 md:gap-3.5 select-none"
           >
             <span
               aria-hidden="true"
-              className="w-[2.5px] h-8 md:h-[38px] rounded-full bg-gradient-to-b from-[#7fc4ff] via-[#38a0ff] to-[#1478dc]/40 shrink-0"
+              className="w-[2px] md:w-[2.5px] h-[27px] md:h-[38px] rounded-full bg-gradient-to-b from-[#7fc4ff] via-[#38a0ff] to-[#1478dc]/40 shrink-0"
             />
-            <div className="flex flex-col justify-center gap-[5px] md:gap-[6px]">
-              <span className="font-ui text-[17px] md:text-[20px] font-bold tracking-[0.2em] text-slate-50 leading-none whitespace-nowrap">
+            <div className="flex flex-col justify-center gap-[3.5px] md:gap-[6px]">
+              <span className="font-ui text-[13.5px] sm:text-[16px] md:text-[20px] font-bold tracking-[0.17em] md:tracking-[0.2em] text-slate-50 leading-none whitespace-nowrap">
                 PAIHO GROUP
               </span>
-              <span className="font-ui text-[11.5px] md:text-[12.5px] font-medium tracking-[0.26em] text-slate-400 leading-none whitespace-nowrap">
+              <span className="font-ui text-[8.5px] sm:text-[10.5px] md:text-[12.5px] font-medium tracking-[0.22em] md:tracking-[0.26em] text-slate-400/90 leading-none whitespace-nowrap">
                 VIRTUAL SHOWROOM
               </span>
             </div>
           </div>
 
-          {/* Top-Right Hamburger Menu: Unified Navigation + Socials on <lg, Socials only on lg+ */}
+          {/* Top-Right Hamburger Menu: Airy Editorial Drawer on <lg, Frameless Vertical Icon Rail on lg+ */}
           <div
             ref={menuRef}
             className="relative flex items-center pointer-events-auto shrink-0"
@@ -199,14 +199,14 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
               aria-expanded={settingsOpen}
               aria-label={settingsOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setSettingsOpen((v) => !v)}
-              className={`btn-showroom-icon backdrop-blur-md w-10 h-10 md:w-11 md:h-11 rounded-full ${
+              className={`btn-showroom-icon backdrop-blur-md w-9 h-9 md:w-11 md:h-11 rounded-full ${
                 settingsOpen ? 'is-active' : ''
               }`}
             >
               {settingsOpen ? (
-                <X className="w-5 h-5" />
+                <X className="w-[18px] h-[18px] md:w-5 md:h-5" />
               ) : (
-                <Menu className="w-5 h-5" />
+                <Menu className="w-[18px] h-[18px] md:w-5 md:h-5" />
               )}
             </button>
 
@@ -215,27 +215,9 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
                 <div
                   role="menu"
                   aria-label="Main menu and social links"
-                  className="animate-menu-pop w-[min(86vw,280px)] lg:w-auto max-h-[calc(100dvh-104px)] overflow-y-auto no-scrollbar rounded-2xl bg-[#0c1118]/94 lg:bg-transparent backdrop-blur-xl lg:backdrop-blur-none shadow-[0_24px_64px_rgba(0,0,0,0.58)] lg:shadow-none border border-white/10 lg:border-0 p-3.5 lg:p-0 flex flex-col lg:items-center"
+                  className="animate-menu-pop w-[min(78vw,252px)] lg:w-auto max-h-[calc(100dvh-96px)] overflow-y-auto no-scrollbar rounded-2xl bg-[#090f18]/94 lg:bg-transparent backdrop-blur-2xl lg:backdrop-blur-none shadow-[0_26px_70px_rgba(0,0,0,0.72)] lg:shadow-none ring-1 ring-inset ring-white/10 lg:ring-0 p-4 lg:p-0 flex flex-col lg:items-center"
                 >
-                  {/* First Item (Desktop & Mobile): Paiho Three-Wave Emblem -> Official Website */}
-                  <a
-                    role="menuitem"
-                    href="https://www.paiho.com/tw/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="PAIHO Official Website"
-                    aria-label="PAIHO Official Website"
-                    onClick={() => setSettingsOpen(false)}
-                    className="btn-showroom-control lg:hidden w-full min-h-[44px] px-3 py-2 rounded-xl flex items-center justify-between gap-3"
-                  >
-                    <span className="flex items-center gap-3 min-w-0">
-                      <PaihoWaveMark idSuffix="menu-mobile" className="h-[18px] w-auto shrink-0" />
-                      <span className="font-ui text-xs font-bold tracking-[0.06em] whitespace-nowrap">
-                        PAIHO Official Website
-                      </span>
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-70" />
-                  </a>
+                  {/* Desktop-only first rail item: Paiho Three-Wave Emblem -> Official Website */}
                   <a
                     role="menuitem"
                     href="https://www.paiho.com/tw/"
@@ -250,108 +232,118 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
                     <PaihoWaveMark idSuffix="menu-desktop" className="h-[16px] w-auto shrink-0" />
                   </a>
 
-                <div className="my-2.5 lg:my-2 w-full lg:w-6 h-px bg-white/12" />
+                  <div className="hidden lg:block my-2 w-6 h-px bg-white/12" />
 
-                {/* Mobile & Tablet Portrait: Unified 7 Showroom Categories */}
-                <div className="lg:hidden">
-                  <div className="px-2 pb-2 text-[11px] font-ui font-semibold tracking-[0.14em] uppercase text-slate-400">
-                    Showrooms
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    {BANNER_SLIDES.map((item, idx) => {
-                      const isOpen = activeModalCategory === item.id;
-                      const isCurrent = activeCategory === item.id && !isOpen;
-                      const isActive = isOpen || isCurrent;
-                      return (
-                        <button
-                          key={item.id}
+                  {/* Mobile & Tablet: Minimal borderless editorial showroom list */}
+                  <div className="lg:hidden">
+                    <div className="px-2 pb-2 text-[9.5px] font-ui font-semibold tracking-[0.22em] uppercase text-slate-500">
+                      Showrooms
+                    </div>
+                    <nav className="flex flex-col">
+                      {BANNER_SLIDES.map((item, idx) => {
+                        const isOpen = activeModalCategory === item.id;
+                        const isCurrent = activeCategory === item.id && !isOpen;
+                        const isActive = isOpen || isCurrent;
+                        return (
+                          <button
+                            key={item.id}
+                            role="menuitem"
+                            type="button"
+                            aria-current={isActive ? 'true' : undefined}
+                            onClick={() => {
+                              setSettingsOpen(false);
+                              onSelectCategory(item.id);
+                            }}
+                            style={{ animationDelay: `${20 + idx * 28}ms` }}
+                            className={`animate-menu-item group w-full px-2.5 py-2.5 rounded-lg flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                              isOpen
+                                ? 'bg-[#1478dc]/20 text-white'
+                                : isCurrent
+                                ? 'bg-white/[0.05] text-white'
+                                : 'text-slate-300/90 hover:bg-white/[0.04] hover:text-white active:bg-white/[0.07]'
+                            }`}
+                          >
+                            <span className="flex items-center gap-3 min-w-0">
+                              <span
+                                className={`font-ui text-[10px] font-semibold tabular-nums shrink-0 transition-colors ${
+                                  isActive
+                                    ? 'text-[#38a0ff]'
+                                    : 'text-slate-500 group-hover:text-slate-400'
+                                }`}
+                              >
+                                {String(idx + 1).padStart(2, '0')}
+                              </span>
+                              <span className="font-ui text-[11.5px] font-semibold tracking-[0.09em] uppercase truncate">
+                                {item.title}
+                              </span>
+                            </span>
+                            {isActive ? (
+                              <span
+                                aria-hidden="true"
+                                className="w-1.5 h-1.5 rounded-full bg-[#38a0ff] shadow-[0_0_8px_#38a0ff] shrink-0"
+                              />
+                            ) : (
+                              <ChevronRight className="w-3.5 h-3.5 text-slate-600 group-hover:text-slate-300 shrink-0 transition-colors" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </nav>
+
+                    <div className="my-3 h-px bg-white/10" />
+
+                    {/* Compact single horizontal bar: Official Website + 4 Social icons */}
+                    <div className="flex items-center justify-between gap-1 px-0.5">
+                      <a
+                        role="menuitem"
+                        href="https://www.paiho.com/tw/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="PAIHO Official Website"
+                        aria-label="PAIHO Official Website"
+                        onClick={() => setSettingsOpen(false)}
+                        className="inline-flex items-center justify-center w-9 h-9 rounded-full text-slate-300 hover:text-white hover:bg-[#1478dc]/25 transition-colors"
+                      >
+                        <PaihoWaveMark idSuffix="menu-mobile" className="h-[14px] w-auto shrink-0" />
+                      </a>
+                      {SOCIAL_LINKS.map((item) => (
+                        <a
+                          key={item.label}
                           role="menuitem"
-                          type="button"
-                          aria-current={isActive ? 'true' : undefined}
-                          onClick={() => {
-                            setSettingsOpen(false);
-                            onSelectCategory(item.id);
-                          }}
-                          className={`btn-showroom-control w-full min-h-[44px] px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 text-left ${
-                            isOpen
-                              ? 'is-active'
-                              : isCurrent
-                              ? 'is-soft-active'
-                              : ''
-                          }`}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={item.label}
+                          aria-label={item.label}
+                          onClick={() => setSettingsOpen(false)}
+                          className="inline-flex items-center justify-center w-9 h-9 rounded-full text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors"
                         >
-                          <span className="flex items-center gap-3 min-w-0">
-                            <span
-                              className={`font-ui text-[11px] font-semibold tabular-nums shrink-0 ${
-                                isOpen
-                                  ? 'text-white/90'
-                                  : isCurrent
-                                  ? 'text-[#7fc4ff]'
-                                  : 'text-slate-500'
-                              }`}
-                            >
-                              {String(idx + 1).padStart(2, '0')}
-                            </span>
-                            <span className="font-ui text-xs font-bold tracking-[0.06em] uppercase truncate">
-                              {item.title}
-                            </span>
-                          </span>
-                          <ChevronRight className="w-4 h-4 shrink-0 opacity-65" />
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="my-2.5 h-px bg-white/10" />
-
-                  <div className="px-2 pb-2 text-[11px] font-ui font-semibold tracking-[0.14em] uppercase text-slate-400">
-                    Social
-                  </div>
-                </div>
-
-                {/* Social Media Links: Vertical stack on BOTH mobile & desktop */}
-                <div className="flex flex-col lg:items-center gap-1.5 lg:gap-2">
-                  {SOCIAL_LINKS.map((item) => (
-                    <a
-                      key={item.label}
-                      role="menuitem"
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={item.label}
-                      aria-label={item.label}
-                      onClick={() => setSettingsOpen(false)}
-                      className="btn-showroom-control lg:hidden w-full min-h-[42px] px-3 py-2 rounded-xl flex items-center justify-between gap-3"
-                    >
-                      <span className="flex items-center gap-3">
-                        <span className="flex items-center justify-center w-5 h-5 text-slate-200">
                           {item.icon}
-                        </span>
-                        <span className="font-ui text-xs font-semibold tracking-[0.04em]">
-                          {item.label}
-                        </span>
-                      </span>
-                      <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-60" />
-                    </a>
-                  ))}
-                  {SOCIAL_LINKS.map((item, idx) => (
-                    <a
-                      key={`rail-${item.label}`}
-                      role="menuitem"
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={item.label}
-                      aria-label={item.label}
-                      onClick={() => setSettingsOpen(false)}
-                      style={{ animationDelay: `${60 + idx * 45}ms` }}
-                      className="animate-menu-item btn-showroom-icon backdrop-blur-md hidden lg:inline-flex w-10 h-10 rounded-full"
-                    >
-                      {item.icon}
-                    </a>
-                  ))}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Desktop-only frameless vertical social icon rail */}
+                  <div className="hidden lg:flex flex-col items-center gap-2">
+                    {SOCIAL_LINKS.map((item, idx) => (
+                      <a
+                        key={`rail-${item.label}`}
+                        role="menuitem"
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={item.label}
+                        aria-label={item.label}
+                        onClick={() => setSettingsOpen(false)}
+                        style={{ animationDelay: `${60 + idx * 45}ms` }}
+                        className="animate-menu-item btn-showroom-icon backdrop-blur-md inline-flex w-10 h-10 rounded-full"
+                      >
+                        {item.icon}
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </div>
               </div>
             )}
           </div>

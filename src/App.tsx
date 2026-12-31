@@ -165,7 +165,7 @@ export default function App() {
       {/* Center Hero 3D Perspective Carousel Banner */}
       <section
         aria-label="Showroom category carousel"
-        className="animate-exec-stage relative z-10 w-full h-[100dvh] pt-[78px] pb-[20px] md:pt-[92px] lg:pb-[66px] flex items-center justify-center"
+        className="animate-exec-stage relative z-10 w-full h-[100dvh] pt-[66px] pb-[14px] md:pt-[92px] lg:pb-[66px] flex items-center justify-center"
       >
         <CoverFlowBanner
           activeCategory={activeSlideCategory}
