@@ -7,20 +7,20 @@ function createConcreteFloorTexture(maxAnisotropy: number): THREE.CanvasTexture 
   canvas.height = 512;
   const ctx = canvas.getContext('2d')!;
 
-  ctx.fillStyle = '#101722';
+  ctx.fillStyle = '#0c1118';
   ctx.fillRect(0, 0, 512, 512);
 
   // Subtle concrete grain
   for (let i = 0; i < 4500; i++) {
     const x = Math.random() * 512;
     const y = Math.random() * 512;
-    const v = 16 + Math.floor(Math.random() * 18);
-    ctx.fillStyle = `rgb(${v}, ${v + 6}, ${v + 14})`;
+    const v = 14 + Math.floor(Math.random() * 16);
+    ctx.fillStyle = `rgb(${v}, ${v + 5}, ${v + 12})`;
     ctx.fillRect(x, y, 2, 2);
   }
 
   // Architectural slab seams
-  ctx.strokeStyle = 'rgba(4, 163, 225, 0.16)';
+  ctx.strokeStyle = 'rgba(20, 120, 220, 0.14)';
   ctx.lineWidth = 2;
   ctx.strokeRect(1, 1, 510, 510);
 
@@ -115,7 +115,7 @@ function buildPedestal(
   radiusTop: number,
   radiusBottom: number,
   height: number,
-  ringColor = 0x04a3e1
+  ringColor = 0x1478dc
 ): THREE.Group {
   const group = new THREE.Group();
 
@@ -178,10 +178,10 @@ function buildSportswearPavilion(
     metalness: 0.7,
   });
   const ledMat = new THREE.MeshStandardMaterial({
-    color: 0x04a3e1,
-    emissive: 0x04a3e1,
-    emissiveIntensity: 1.1,
-    roughness: 0.2,
+    color: 0x1478dc,
+    emissive: 0x1478dc,
+    emissiveIntensity: 0.95,
+    roughness: 0.25,
   });
 
   for (let i = -2; i <= 2; i++) {
@@ -208,7 +208,7 @@ function buildSportswearPavilion(
   // Central PAIHO Showroom floor medallion
   const centerDisc = new THREE.Mesh(
     new THREE.RingGeometry(1.8, 2.05, 64),
-    new THREE.MeshBasicMaterial({ color: 0x04a3e1, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0x1478dc, side: THREE.DoubleSide })
   );
   centerDisc.rotation.x = -Math.PI / 2;
   centerDisc.position.set(0, 0.025, 2.2);
@@ -239,9 +239,9 @@ function buildSportswearPavilion(
     metalness: 0.92,
   });
   const accentMat = new THREE.MeshStandardMaterial({
-    color: 0x04a3e1,
+    color: 0x1478dc,
     roughness: 0.3,
-    metalness: 0.4,
+    metalness: 0.45,
   });
   const whiteMat = new THREE.MeshStandardMaterial({
     color: 0xf1f5f9,
@@ -268,7 +268,7 @@ function buildSportswearPavilion(
   const ballGrid = new THREE.Mesh(
     new THREE.IcosahedronGeometry(0.568, 1),
     new THREE.MeshStandardMaterial({
-      color: 0x04a3e1,
+      color: 0x1478dc,
       wireframe: true,
       roughness: 0.3,
     })
@@ -292,7 +292,7 @@ function buildSportswearPavilion(
   // 2. 登山 Mountaineering Zone (6.8, 0, -1.7)
   const hikingZone = new THREE.Group();
   hikingZone.position.set(6.8, 0, -1.7);
-  hikingZone.add(buildPedestal(1.55, 1.75, 0.95, 0x38bdf8));
+  hikingZone.add(buildPedestal(1.55, 1.75, 0.95, 0x38a0ff));
   addContactShadow(scene, shadowTex, 6.8, -1.7, 2.4);
 
   const hikingExhibit = new THREE.Group();
@@ -326,7 +326,7 @@ function buildSportswearPavilion(
   // 3. 瑜珈 Yoga Zone (-6.6, 0, -7.1)
   const yogaZone = new THREE.Group();
   yogaZone.position.set(-6.6, 0, -7.1);
-  yogaZone.add(buildPedestal(1.55, 1.75, 0.85, 0x22d3ee));
+  yogaZone.add(buildPedestal(1.55, 1.75, 0.85, 0x7fc4ff));
   addContactShadow(scene, shadowTex, -6.6, -7.1, 2.4);
 
   const yogaGroup = new THREE.Group();
@@ -358,7 +358,7 @@ function buildSportswearPavilion(
   // 4. 越野 Trail Running Zone (6.6, 0, -7.1)
   const trailZone = new THREE.Group();
   trailZone.position.set(6.6, 0, -7.1);
-  trailZone.add(buildPedestal(1.65, 1.85, 0.9, 0x04a3e1));
+  trailZone.add(buildPedestal(1.65, 1.85, 0.9, 0x1478dc));
   addContactShadow(scene, shadowTex, 6.6, -7.1, 2.5);
 
   const trailGroup = new THREE.Group();
@@ -401,11 +401,11 @@ function buildStoryExhibit(
   addContactShadow(scene, shadowTex, 0, 0, 3.8);
 
   const coreMat = new THREE.MeshPhysicalMaterial({
-    color: 0x38bdf8,
+    color: 0x38a0ff,
     roughness: 0.15,
-    metalness: 0.2,
+    metalness: 0.25,
     clearcoat: 1.0,
-    emissive: 0x0284c7,
+    emissive: 0x0b5fb8,
     emissiveIntensity: 0.35,
   });
   const loomRingMat = new THREE.MeshStandardMaterial({
@@ -441,7 +441,7 @@ function buildStoryExhibit(
 
   // Flanking heritage weaving pillars
   [-2.3, 2.3].forEach((px, idx) => {
-    const pillar = buildPedestal(0.55, 0.65, 1.35, 0x04a3e1);
+    const pillar = buildPedestal(0.55, 0.65, 1.35, 0x1478dc);
     pillar.position.set(px, 0, idx === 0 ? 0.4 : 0.8);
     scene.add(pillar);
 
@@ -479,9 +479,9 @@ function buildDomainExhibit(
     metalness: 0.15,
   });
   const accentMat = new THREE.MeshStandardMaterial({
-    color: 0x04a3e1,
-    emissive: 0x0369a1,
-    emissiveIntensity: 0.45,
+    color: 0x1478dc,
+    emissive: 0x0b5fb8,
+    emissiveIntensity: 0.4,
     roughness: 0.28,
     metalness: 0.5,
   });
@@ -498,10 +498,10 @@ function buildDomainExhibit(
     const globe = new THREE.Mesh(
       new THREE.IcosahedronGeometry(1.35, 2),
       new THREE.MeshStandardMaterial({
-        color: 0x04a3e1,
+        color: 0x1478dc,
         wireframe: true,
-        emissive: 0x04a3e1,
-        emissiveIntensity: 0.65,
+        emissive: 0x1478dc,
+        emissiveIntensity: 0.55,
       })
     );
     globe.position.y = 1.65;
@@ -611,7 +611,7 @@ export function populateShowroomScene(
   const animatedTargets: THREE.Object3D[] = [];
 
   const floorTex = createConcreteFloorTexture(maxAnisotropy);
-  const weaveTex = createWeaveTexture('#1e293b', '#04a3e1', maxAnisotropy);
+  const weaveTex = createWeaveTexture('#161e2b', '#1478dc', maxAnisotropy);
   const shadowTex = createContactShadowTexture();
 
   // Ground plane

@@ -160,6 +160,25 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
     seq: number;
   } | null>(null);
   const [contextLost, setContextLost] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const requestClose = useCallback(() => {
+    if (closeTimerRef.current !== null) return;
+    setIsClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
+      onClose();
+    }, 210);
+  }, [onClose]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   const tourHotspots = useMemo(
     () => experience.hotspots.filter((h) => Boolean(h.callout)),
@@ -414,7 +433,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
         if (activeHotspot) {
           setActiveHotspot(null);
         } else {
-          onClose();
+          requestClose();
         }
       } else if (e.key === 'h' || e.key === 'H') {
         setDockCollapsed((c) => !c);
@@ -422,7 +441,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeHotspot, onClose]);
+  }, [activeHotspot, requestClose]);
 
   const toggleNavMode = useCallback(() => {
     const camera = cameraRef.current;
@@ -827,7 +846,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
     scene.add(keyLight);
 
     const fillLight = new THREE.DirectionalLight(
-      hasGlb ? 0xf1f5f9 : 0x38bdf8,
+      hasGlb ? 0xf1f5f9 : 0x38a0ff,
       initLighting.fillLight
     );
     fillLight.position.set(-14, 10, -14);
@@ -854,7 +873,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
     floorReticle.add(reticleOuter);
 
     const reticleInnerMat = new THREE.MeshBasicMaterial({
-      color: 0x04a3e1,
+      color: 0x1478dc,
       transparent: true,
       opacity: 0.95,
       depthWrite: false,
@@ -867,7 +886,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
     floorReticle.add(reticleInner);
 
     const reticleFillMat = new THREE.MeshBasicMaterial({
-      color: 0x04a3e1,
+      color: 0x1478dc,
       transparent: true,
       opacity: 0.16,
       depthWrite: false,
@@ -882,7 +901,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
     floorReticleRef.current = floorReticle;
 
     const destMarkerMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0x38a0ff,
       transparent: true,
       opacity: 0.9,
       depthWrite: false,
@@ -1754,46 +1773,62 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
     <div
       onClick={(e) => {
         if (e.target === e.currentTarget) {
-          onClose();
+          requestClose();
         }
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-3 md:p-5 cursor-pointer"
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/84 p-3 md:p-5 cursor-pointer ${
+        isClosing ? 'animate-modal-backdrop-out' : 'animate-modal-backdrop-in'
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label={experience.title}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full h-full rounded-2xl md:rounded-[28px] bg-[#060911] ring-1 ring-white/14 shadow-[0_32px_90px_rgba(0,0,0,0.85)] overflow-hidden cursor-default"
+        className={`relative w-full h-full rounded-2xl md:rounded-[28px] bg-[#0c1118] ring-1 ring-[#7fc4ff]/18 shadow-[0_36px_100px_rgba(0,0,0,0.88),0_0_64px_-24px_rgba(20, 120, 220,0.32)] overflow-hidden cursor-default will-change-transform ${
+          isClosing ? 'animate-modal-frame-out' : 'animate-modal-frame-in'
+        }`}
       >
         {/* Dedicated Isolated Three.js Canvas Mount */}
         <div ref={mountRef} className="absolute inset-0 w-full h-full" />
 
         {/* Real GLB Loading Progress Overlay */}
         {loadingModel && (
-          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#060911]/88 text-center p-6 pointer-events-none">
-            <Loader2 className="w-8 h-8 text-[#04a3e1] animate-spin mb-3" />
-            <p className="font-ui text-sm font-bold tracking-wider text-white uppercase">
-              LOADING {experience.title}
-            </p>
-            <p className="text-xs text-slate-300 mt-1 mb-4">
-              Loading 3D showroom model and textures...
-            </p>
-            <div className="w-56 h-1.5 bg-white/15 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-[#04a3e1] transition-all duration-200"
-                style={{ width: `${Math.max(8, loadProgress)}%` }}
-              />
+          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#0c1118]/92 text-center p-6 pointer-events-none">
+            <div className="relative px-10 py-8 rounded-2xl border border-white/10 bg-[#0d1522]/85 shadow-[0_24px_64px_rgba(0,0,0,0.65)] flex flex-col items-center">
+              <span aria-hidden="true" className="absolute top-0 left-0 w-3.5 h-3.5 border-t border-l border-[#38a0ff]/75 rounded-tl-2xl" />
+              <span aria-hidden="true" className="absolute top-0 right-0 w-3.5 h-3.5 border-t border-r border-[#38a0ff]/75 rounded-tr-2xl" />
+              <span aria-hidden="true" className="absolute bottom-0 left-0 w-3.5 h-3.5 border-b border-l border-[#38a0ff]/75 rounded-bl-2xl" />
+              <span aria-hidden="true" className="absolute bottom-0 right-0 w-3.5 h-3.5 border-b border-r border-[#38a0ff]/75 rounded-br-2xl" />
+
+              <Loader2 className="w-7 h-7 text-[#38a0ff] animate-spin mb-3.5" />
+              <p className="font-ui text-sm font-bold tracking-[0.14em] text-white uppercase">
+                {experience.title}
+              </p>
+              <p className="text-xs text-slate-400 mt-1.5 mb-5">
+                Initializing 3D showroom environment
+              </p>
+              <div className="relative w-56 h-[3px] bg-white/12 rounded-full overflow-hidden">
+                <div
+                  className="relative h-full rounded-full bg-gradient-to-r from-[#1478dc] via-[#38a0ff] to-[#7fc4ff] transition-all duration-200 overflow-hidden"
+                  style={{ width: `${Math.max(8, loadProgress)}%` }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="animate-loading-shimmer absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+                  />
+                </div>
+              </div>
+              <span className="text-[11px] font-ui font-semibold tracking-[0.1em] text-[#7fc4ff] tabular-nums mt-2.5">
+                {loadProgress}%
+              </span>
             </div>
-            <span className="text-xs font-ui font-semibold text-[#04a3e1] tabular-nums mt-2">
-              {loadProgress}%
-            </span>
           </div>
         )}
 
         {/* Load Error Overlay with Retry */}
         {loadError && (
-          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#060911]/90 text-center p-6 pointer-events-auto">
+          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#0c1118]/90 text-center p-6 pointer-events-auto">
             <p className="text-base font-bold text-white mb-2">
               {experience.title} Failed to Load
             </p>
@@ -1826,9 +1861,13 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
         )}
 
         {/* Top Header HUD (Solid/Translucent RGBA - no backdrop-blur over WebGL) */}
-        <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 md:px-6 py-3.5 bg-[#050912]/80 border-b border-white/10 pointer-events-auto">
+        <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 md:px-6 py-3.5 bg-[#0c1118]/84 border-b border-white/10 pointer-events-auto">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-[12%] bottom-0 h-px bg-gradient-to-r from-transparent via-[#38a0ff]/42 to-transparent"
+          />
           <div className="flex items-center gap-3 min-w-0">
-            <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#04a3e1]/18 border border-[#38bdf8]/45 text-[#7dd3fc] font-ui text-[10.5px] font-bold tracking-[0.12em] shrink-0">
+            <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#1478dc]/22 border border-[#38a0ff]/45 text-[#7fc4ff] font-ui text-[10.5px] font-bold tracking-[0.12em] shrink-0">
               3D VIEW
             </span>
             <div className="flex items-baseline gap-2.5 truncate">
@@ -1843,14 +1882,14 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
 
           <div className="flex items-center gap-2 shrink-0">
             <span className="hidden lg:inline-flex items-center gap-1.5 text-xs text-slate-300 mr-3">
-              <Compass className="w-3.5 h-3.5 text-[#04a3e1]" />
+              <Compass className="w-3.5 h-3.5 text-[#38a0ff]" />
               {navMode === 'walk'
                 ? 'Click floor to move · Drag to look · WASD / Arrows to walk · Scroll to zoom'
                 : 'Drag to orbit · Scroll to zoom · Switch to Walk to enter the showroom'}
             </span>
             <button
               type="button"
-              onClick={onClose}
+              onClick={requestClose}
               title="Close 3D showroom"
               aria-label="Close 3D showroom"
               className="btn-showroom-icon btn-showroom-icon-danger w-9 h-9 rounded-full"
@@ -1869,7 +1908,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
             aria-label="Showroom movement controls"
             className="absolute bottom-24 left-4 md:bottom-20 md:left-6 z-20 flex flex-col items-center gap-1.5 pointer-events-auto select-none"
           >
-            <div className="grid grid-cols-3 gap-1 p-1.5 rounded-2xl bg-[#050912]/84 border border-white/14 shadow-[0_14px_38px_rgba(0,0,0,0.62)]">
+            <div className="grid grid-cols-3 gap-1 p-1.5 rounded-2xl bg-[#0c1118]/84 border border-white/14 shadow-[0_14px_38px_rgba(0,0,0,0.62)]">
               <div />
               <button
                 type="button"
@@ -1890,7 +1929,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
-              <div className="w-9 h-9 rounded-full bg-[#04a3e1]/15 border border-[#38bdf8]/35 flex items-center justify-center text-[#38bdf8]">
+              <div className="w-9 h-9 rounded-full bg-[#1478dc]/15 border border-[#38a0ff]/35 flex items-center justify-center text-[#38a0ff]">
                 <Footprints className="w-4 h-4" />
               </div>
               <button
@@ -1914,7 +1953,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
               </button>
               <div />
             </div>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#050912]/82 border border-white/12 text-[10px] font-ui text-slate-300/90 whitespace-nowrap">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#0c1118]/82 border border-white/12 text-[10px] font-ui text-slate-300/90 whitespace-nowrap">
               Click floor to move
             </span>
           </div>
@@ -1931,7 +1970,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
               rel="noreferrer"
               style={{ opacity: 0 }}
               title={experience.floatingCard.label}
-              className="absolute top-0 left-0 block rounded-2xl overflow-hidden border border-white/16 shadow-[0_18px_48px_rgba(0,0,0,0.78)] hover:border-[#38bdf8]/70 transition-colors cursor-pointer"
+              className="absolute top-0 left-0 block rounded-2xl overflow-hidden border border-white/16 shadow-[0_18px_48px_rgba(0,0,0,0.78)] hover:border-[#38a0ff]/70 transition-colors cursor-pointer"
             >
               <img
                 src={experience.floatingCard.imageUrl}
@@ -1975,7 +2014,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
                       backgroundRepeat: 'no-repeat',
                     }}
                   />
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#050912]/88 border border-white/18 text-white font-ui text-[10.5px] font-bold tracking-[0.04em] whitespace-nowrap shadow-[0_6px_18px_rgba(0,0,0,0.65)] group-hover:bg-[#04a3e1] group-hover:border-white/75 transition-colors">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#0c1118]/88 border border-white/18 text-white font-ui text-[10.5px] font-bold tracking-[0.04em] whitespace-nowrap shadow-[0_6px_18px_rgba(0,0,0,0.65)] group-hover:bg-[#1478dc] group-hover:border-white/75 transition-colors">
                     {hs.label}
                   </span>
                 </button>
@@ -2007,13 +2046,13 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
               >
                 <span className="relative flex items-center justify-center">
                   {isSelected && (
-                    <span className="absolute -inset-1 rounded-full border-[1.5px] border-[#38bdf8] animate-hotspot-ring pointer-events-none" />
+                    <span className="absolute -inset-1 rounded-full border-[1.5px] border-[#38a0ff] animate-hotspot-ring pointer-events-none" />
                   )}
                   <span
                     className={`flex items-center justify-center w-[20px] h-[20px] md:w-[22px] md:h-[22px] rounded-full border-[1.5px] font-ui text-[10px] leading-none font-bold tabular-nums shadow-[0_3px_10px_rgba(0,0,0,0.72)] transition-all duration-180 ${
                       isSelected
-                        ? 'bg-[#04a3e1] border-white text-white scale-115 shadow-[0_0_16px_rgba(4,163,225,0.7)]'
-                        : 'bg-[#050912]/88 border-white/85 text-white group-hover:bg-[#04a3e1] group-hover:border-white group-hover:scale-115'
+                        ? 'bg-[#1478dc] border-white text-white scale-115 shadow-[0_0_16px_rgba(20, 120, 220,0.65)]'
+                        : 'bg-[#0c1118]/88 border-white/85 text-white group-hover:bg-[#1478dc] group-hover:border-white group-hover:scale-115'
                     }`}
                   >
                     {displayNumber ?? '•'}
@@ -2025,7 +2064,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
                   className={`hidden md:block pointer-events-none absolute left-1/2 -translate-x-1/2 -top-8 px-2.5 py-0.5 rounded-full text-[10.5px] font-ui font-semibold whitespace-nowrap border shadow-[0_8px_22px_rgba(0,0,0,0.7)] transition-opacity duration-150 ${
                     isSelected
                       ? 'opacity-0'
-                      : 'opacity-0 group-hover:opacity-100 bg-[#050912]/92 border-white/18 text-white'
+                      : 'opacity-0 group-hover:opacity-100 bg-[#0c1118]/92 border-white/18 text-white'
                   }`}
                 >
                   {hs.label}
@@ -2068,42 +2107,42 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
             >
               <div
                 key={cardKey}
-                className={`relative overflow-hidden rounded-2xl bg-[#050912]/92 border border-[#38bdf8]/35 shadow-[0_18px_52px_rgba(0,0,0,0.82),0_0_24px_rgba(4,163,225,0.18)] p-3.5 text-left ${
+                className={`relative overflow-hidden rounded-2xl bg-[#0c1118]/92 border border-[#38a0ff]/35 shadow-[0_18px_52px_rgba(0,0,0,0.82),0_0_24px_rgba(20, 120, 220,0.18)] p-3.5 text-left ${
                   isExiting ? 'animate-hud-exit' : 'animate-hud-enter'
                 } ${!isManual ? 'cursor-pointer' : ''}`}
               >
                 {/* Tech corner brackets */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#38bdf8]/85 rounded-tl-2xl"
+                  className="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#38a0ff]/85 rounded-tl-2xl"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#38bdf8]/85 rounded-tr-2xl"
+                  className="pointer-events-none absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#38a0ff]/85 rounded-tr-2xl"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#38bdf8]/85 rounded-bl-2xl"
+                  className="pointer-events-none absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#38a0ff]/85 rounded-bl-2xl"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#38bdf8]/85 rounded-br-2xl"
+                  className="pointer-events-none absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#38a0ff]/85 rounded-br-2xl"
                 />
 
                 {/* One-shot cyan laser scan sweep on materialization */}
                 {!isExiting && (
                   <span
                     aria-hidden="true"
-                    className="animate-hud-sweep pointer-events-none absolute inset-x-0 h-14 bg-gradient-to-b from-transparent via-[#38bdf8]/22 to-transparent"
+                    className="animate-hud-sweep pointer-events-none absolute inset-x-0 h-14 bg-gradient-to-b from-transparent via-[#38a0ff]/22 to-transparent"
                   />
                 )}
 
                 <div className="relative z-10 max-h-[min(48dvh,300px)] overflow-y-auto no-scrollbar">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="inline-flex items-center gap-1.5 font-ui text-[9.5px] font-bold tracking-[0.14em] uppercase text-[#7dd3fc]">
+                    <span className="inline-flex items-center gap-1.5 font-ui text-[9.5px] font-bold tracking-[0.14em] uppercase text-[#7fc4ff]">
                       <span
                         aria-hidden="true"
-                        className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] shadow-[0_0_8px_#38bdf8] animate-hud-live-dot"
+                        className="w-1.5 h-1.5 rounded-full bg-[#38a0ff] shadow-[0_0_8px_#38a0ff] animate-hud-live-dot"
                       />
                       {hudHotspot.callout.code}
                     </span>
@@ -2140,10 +2179,10 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
                     target="_blank"
                     rel="noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#38bdf8] hover:text-[#7dd3fc] hover:underline break-all"
+                    className="group/link inline-flex items-center gap-1.5 text-xs font-medium text-[#38a0ff] hover:text-[#7fc4ff] hover:underline break-all transition-colors"
                   >
                     <span>{hudHotspot.callout.linkLabel}</span>
-                    <ExternalLink className="w-3 h-3 shrink-0" />
+                    <ExternalLink className="w-3 h-3 shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                   </a>
                 </div>
 
@@ -2153,7 +2192,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
                     aria-hidden="true"
                     className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/10"
                   >
-                    <div className="hud-progress-track h-full w-full bg-gradient-to-r from-[#04a3e1] via-[#38bdf8] to-[#7dd3fc] shadow-[0_0_8px_#38bdf8]" />
+                    <div className="hud-progress-track h-full w-full bg-gradient-to-r from-[#1478dc] via-[#38a0ff] to-[#7fc4ff] shadow-[0_0_8px_#38a0ff]" />
                   </div>
                 )}
               </div>
@@ -2166,7 +2205,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
           <div
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
-            className="animate-sheet-pop absolute bottom-4 left-1/2 -translate-x-1/2 z-30 h-10 px-2 rounded-full bg-[#050912]/90 border border-white/16 shadow-[0_12px_32px_rgba(0,0,0,0.7)] flex items-center gap-1.5 max-w-[min(86vw,320px)] pointer-events-auto"
+            className="animate-sheet-pop absolute bottom-4 left-1/2 -translate-x-1/2 z-30 h-10 px-2 rounded-full bg-[#0c1118]/90 border border-white/16 shadow-[0_12px_32px_rgba(0,0,0,0.7)] flex items-center gap-1.5 max-w-[min(86vw,320px)] pointer-events-auto"
           >
             {activeGroupHotspots.length > 1 && (
               <button
@@ -2179,7 +2218,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
                 <ChevronLeft className="w-4 h-4" />
               </button>
             )}
-            <span className="inline-flex items-center justify-center w-[18px] h-[18px] rounded-full bg-[#04a3e1] text-white font-ui text-[10px] font-bold leading-none tabular-nums shrink-0">
+            <span className="inline-flex items-center justify-center w-[18px] h-[18px] rounded-full bg-[#1478dc] text-white font-ui text-[10px] font-bold leading-none tabular-nums shrink-0">
               {activeCalloutIndex >= 0 ? activeCalloutIndex + 1 : '•'}
             </span>
             <span className="text-[11px] font-semibold text-white truncate px-0.5 min-w-0">
@@ -2212,16 +2251,16 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
             type="button"
             onClick={() => setDockCollapsed((c) => !c)}
             aria-expanded={!dockCollapsed}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-t-xl bg-[#050912]/88 border border-white/14 border-b-0 text-[11px] font-ui font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-t-xl bg-[#0c1118]/88 border border-white/14 border-b-0 text-[11px] font-ui font-semibold text-slate-300 hover:text-white transition-colors cursor-pointer"
           >
             {dockCollapsed ? (
               <>
-                <ChevronUp className="w-3.5 h-3.5 text-[#38bdf8]" />
+                <ChevronUp className="w-3.5 h-3.5 text-[#38a0ff]" />
                 <span>Expand Controls (H)</span>
               </>
             ) : (
               <>
-                <ChevronDown className="w-3.5 h-3.5 text-[#38bdf8]" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#38a0ff]" />
                 <span>Hide Controls (H)</span>
               </>
             )}
@@ -2236,7 +2275,11 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
             }`}
           >
             <div className={dockCollapsed ? 'overflow-hidden' : 'overflow-visible'}>
-              <div className="w-full flex items-center justify-between gap-2 md:gap-3 px-3 md:px-4 py-2 rounded-2xl bg-[#050912]/88 border border-white/14 shadow-[0_18px_48px_rgba(0,0,0,0.72)]">
+              <div className="relative w-full flex items-center justify-between gap-2 md:gap-3 px-3 md:px-4 py-2 rounded-2xl bg-[#0c1118]/90 border border-white/14 shadow-[0_20px_54px_rgba(0,0,0,0.78)]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-[10%] top-0 h-px bg-gradient-to-r from-transparent via-[#7fc4ff]/38 to-transparent"
+                />
                 {/* Group 1: Theme / Zone Navigation (matches main page underline nav style) */}
                 <div
                   role="tablist"
@@ -2305,7 +2348,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
                     >
                       {autoTour ? (
                         <>
-                          <Pause className="w-3.5 h-3.5 shrink-0 text-[#7dd3fc]" />
+                          <Pause className="w-3.5 h-3.5 shrink-0 text-[#7fc4ff]" />
                           <span className="hidden sm:inline">Tour</span>
                         </>
                       ) : (

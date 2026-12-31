@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { BANNER_SLIDES, CategoryId } from '../data/showroomData';
 
 interface CoverFlowBannerProps {
@@ -11,25 +11,25 @@ interface CoverFlowBannerProps {
 
 function ConsumerProductVisual() {
   return (
-    <div className="absolute inset-0 bg-[#0b1220] overflow-hidden pointer-events-none">
+    <div className="absolute inset-0 bg-[#101722] overflow-hidden pointer-events-none">
       <div
-        className="absolute inset-0 opacity-90"
+        className="absolute inset-0 opacity-95"
         style={{
           background:
-            'radial-gradient(circle at 65% 35%, rgba(4,163,225,0.25) 0%, rgba(12,24,42,0.85) 55%, #05080f 100%)',
+            'radial-gradient(circle at 65% 35%, rgba(20, 120, 220,0.34) 0%, rgba(16,25,38,0.88) 56%, #0c1118 100%)',
         }}
       />
       <svg
         viewBox="0 0 1200 675"
-        className="absolute inset-0 w-full h-full object-cover opacity-80"
+        className="absolute inset-0 w-full h-full object-cover opacity-85"
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
       >
         <defs>
           <pattern id="weaveGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-            <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
-            <rect x="3" y="3" width="10" height="4" rx="1" fill="rgba(4,163,225,0.08)" />
-            <rect x="15" y="15" width="10" height="4" rx="1" fill="rgba(255,255,255,0.04)" />
+            <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(226,232,240,0.05)" strokeWidth="1" />
+            <rect x="3" y="3" width="10" height="4" rx="1" fill="rgba(56, 160, 255,0.1)" />
+            <rect x="15" y="15" width="10" height="4" rx="1" fill="rgba(226,232,240,0.04)" />
           </pattern>
           <linearGradient id="strapGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#1e293b" />
@@ -39,12 +39,12 @@ function ConsumerProductVisual() {
         </defs>
         <rect width="1200" height="675" fill="url(#weaveGrid)" />
         <g transform="translate(600, 340) rotate(-14)">
-          <rect x="-460" y="-52" width="920" height="104" rx="8" fill="url(#strapGrad)" stroke="rgba(255,255,255,0.14)" strokeWidth="2" />
-          <line x1="-450" y1="-34" x2="450" y2="-34" stroke="rgba(4,163,225,0.5)" strokeWidth="2" strokeDasharray="10 6" />
-          <line x1="-450" y1="34" x2="450" y2="34" stroke="rgba(4,163,225,0.5)" strokeWidth="2" strokeDasharray="10 6" />
-          <rect x="-85" y="-76" width="170" height="152" rx="14" fill="#0f172a" stroke="#04a3e1" strokeWidth="3" />
-          <rect x="-56" y="-50" width="42" height="100" rx="6" fill="#1e293b" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
-          <rect x="14" y="-50" width="42" height="100" rx="6" fill="#1e293b" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
+          <rect x="-460" y="-52" width="920" height="104" rx="8" fill="url(#strapGrad)" stroke="rgba(226,232,240,0.16)" strokeWidth="2" />
+          <line x1="-450" y1="-34" x2="450" y2="-34" stroke="rgba(56, 160, 255,0.55)" strokeWidth="2" strokeDasharray="10 6" />
+          <line x1="-450" y1="34" x2="450" y2="34" stroke="rgba(56, 160, 255,0.55)" strokeWidth="2" strokeDasharray="10 6" />
+          <rect x="-85" y="-76" width="170" height="152" rx="14" fill="#101826" stroke="#38a0ff" strokeWidth="2.5" />
+          <rect x="-56" y="-50" width="42" height="100" rx="6" fill="#1e293b" stroke="rgba(226,232,240,0.22)" strokeWidth="1.5" />
+          <rect x="14" y="-50" width="42" height="100" rx="6" fill="#1e293b" stroke="rgba(226,232,240,0.22)" strokeWidth="1.5" />
         </g>
       </svg>
     </div>
@@ -155,9 +155,9 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
       {/* 3D Perspective Stage */}
       <div
         className="relative w-full flex-1 flex items-center justify-center min-h-0"
-        style={{ perspective: '1350px' }}
+        style={{ perspective: '1500px' }}
       >
-        {/* Left Arrow (aligned to banner centerline & outer margin) */}
+        {/* Left Arrow overlapping directly on top of the left flanking banner */}
         <button
           type="button"
           aria-label="Previous category"
@@ -165,10 +165,20 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
             e.stopPropagation();
             goToSlide(currentIndex - 1);
           }}
-          className="btn-showroom-icon backdrop-blur-md absolute left-[2%] sm:left-[2.5%] md:left-[3%] top-1/2 -translate-y-1/2 z-[150] w-10 h-10 md:w-12 md:h-12 rounded-full"
+          className="btn-showroom-icon backdrop-blur-md absolute left-[3.5%] sm:left-[4.5%] md:left-[5.5%] lg:left-[6.5%] top-1/2 -translate-y-1/2 z-[150] w-10 h-10 md:w-12 md:h-12 rounded-full"
         >
           <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
         </button>
+
+        {/* Grounded architectural floor shadow beneath the active floating card */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[2%] w-[min(72vw,1060px)] h-12 md:h-16 rounded-full"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.34) 45%, transparent 74%)',
+          }}
+        />
 
         <div
           className="relative coverflow-stage-card"
@@ -185,11 +195,21 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
             const isActive = offset === 0;
             const sign = Math.sign(offset);
 
-            const translateX = isActive ? 0 : sign * (52 + (absOffset - 1) * 15);
-            const translateZ = isActive ? 0 : -390 * absOffset;
-            const rotateY = isActive ? 0 : -sign * 27;
-            const opacity = absOffset > 2 ? 0 : isActive ? 1 : absOffset === 1 ? 0.72 : 0.36;
+            const translateX = isActive ? 0 : sign * (55 + (absOffset - 1) * 14);
+            const translateZ = isActive ? 0 : -280 * absOffset;
+            const rotateY = isActive ? 0 : -sign * 21;
+            const opacity = absOffset > 2 ? 0 : isActive ? 1 : absOffset === 1 ? 0.96 : 0.72;
             const zIndex = 100 - absOffset;
+            const depthFilter = isActive
+              ? 'brightness(1) saturate(1.02)'
+              : absOffset === 1
+              ? 'brightness(0.84) saturate(0.92)'
+              : 'brightness(0.68) saturate(0.8)';
+            const cardShadow = isActive
+              ? '0 44px 104px -18px rgba(0, 0, 0, 0.85), 0 0 64px -20px rgba(20, 120, 220, 0.42)'
+              : absOffset === 1
+              ? '0 32px 72px -16px rgba(0, 0, 0, 0.72), 0 0 36px -18px rgba(20, 120, 220, 0.22)'
+              : '0 22px 46px -16px rgba(0, 0, 0, 0.6)';
 
             return (
               <div
@@ -208,48 +228,85 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
                   transform: `translateX(${translateX}%) translateZ(${translateZ}px) rotateY(${rotateY}deg)`,
                   zIndex,
                   opacity,
+                  filter: depthFilter,
+                  boxShadow: cardShadow,
                   cursor: isActive ? 'default' : 'pointer',
                   transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
-                className="absolute inset-0 w-full h-full rounded-2xl md:rounded-[28px] overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.68)] transition-all duration-700 ring-1 ring-inset ring-white/18 bg-[#0b1220]"
+                className={`absolute inset-0 w-full h-full rounded-2xl md:rounded-[28px] overflow-hidden transition-all duration-700 ring-1 ring-inset ${
+                  isActive ? 'ring-[#7fc4ff]/34' : 'ring-white/14'
+                } bg-[#0b1220]`}
               >
                 {slide.image ? (
                   <img
                     src={slide.image}
                     alt={slide.title}
                     referrerPolicy="no-referrer"
-                    className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+                    style={{
+                      transform: isActive ? 'scale(1.04)' : 'scale(1.0)',
+                      transition: isActive
+                        ? 'transform 4200ms cubic-bezier(0.22, 1, 0.36, 1)'
+                        : 'transform 700ms cubic-bezier(0.16, 1, 0.3, 1)',
+                    }}
+                    className="absolute inset-0 w-full h-full object-cover pointer-events-none will-change-transform"
                   />
                 ) : (
                   <ConsumerProductVisual />
                 )}
 
-                <div className="absolute inset-0 bg-blue-950/12 mix-blend-multiply pointer-events-none" />
+                {/* Precision top specular edge highlight on the active floating card */}
+                {isActive && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-[8%] top-0 h-px z-20 bg-gradient-to-r from-transparent via-[#7fc4ff]/70 to-transparent"
+                  />
+                )}
+
+                {/* Sculpted surface vignette on center card / gentle depth tint on flanking cards */}
                 <div
-                  className="absolute inset-0 pointer-events-none transition-opacity duration-700"
+                  className="absolute inset-0 pointer-events-none transition-all duration-700"
                   style={{
                     background: isActive
-                      ? 'radial-gradient(ellipse 80% 70% at 50% 50%, rgba(4, 10, 20, 0.16) 0%, rgba(4, 9, 18, 0.56) 100%)'
-                      : 'rgba(4, 8, 15, 0.68)',
+                      ? 'radial-gradient(ellipse 84% 72% at 50% 50%, rgba(4, 10, 20, 0.12) 0%, rgba(4, 9, 18, 0.38) 100%)'
+                      : absOffset === 1
+                      ? 'linear-gradient(180deg, rgba(8, 15, 30, 0.08) 0%, rgba(8, 15, 30, 0.22) 100%)'
+                      : 'rgba(8, 15, 30, 0.32)',
                   }}
                 />
 
-                {/* Content Area: Balanced Headline + Harmonious Rounded ENTER CTA */}
+                {/* Physical cast shadow thrown by the center card onto the inner edges of flanking cards */}
+                {!isActive && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 pointer-events-none transition-opacity duration-700"
+                    style={{
+                      background:
+                        sign < 0
+                          ? 'linear-gradient(270deg, rgba(6, 12, 24, 0.62) 0%, rgba(6, 12, 24, 0.24) 28%, rgba(6, 12, 24, 0.05) 58%, rgba(6, 12, 24, 0) 100%)'
+                          : 'linear-gradient(90deg, rgba(6, 12, 24, 0.62) 0%, rgba(6, 12, 24, 0.24) 28%, rgba(6, 12, 24, 0.05) 58%, rgba(6, 12, 24, 0) 100%)',
+                    }}
+                  />
+                )}
+
+                {/* Content Area: Container-Query Auto-Scaling Headline + Refined ENTER CTA */}
                 <div
-                  className={`absolute inset-0 flex flex-col items-center justify-center z-10 px-6 py-4 ${
+                  className={`coverflow-card-frame absolute inset-0 flex flex-col items-center justify-center z-10 px-6 sm:px-10 py-5 ${
                     isActive ? 'pointer-events-auto' : 'pointer-events-none'
                   }`}
                 >
                   <h1
                     style={{
-                      fontFamily: "'Arial Black', 'Montserrat', Impact, sans-serif",
                       transitionTimingFunction: 'cubic-bezier(0.23, 1, 0.32, 1)',
                       opacity: isActive ? 1 : 0,
                       transform: isActive
                         ? 'translate3d(0,0,0) scale(1)'
-                        : 'translate3d(0,32px,0) scale(0.92)',
+                        : 'translate3d(0,26px,0) scale(0.94)',
                     }}
-                    className="text-white font-black uppercase leading-[1.08] sm:leading-[1.02] tracking-[0.02em] text-center text-balance mb-6 md:mb-8 w-full px-2 drop-shadow-[0_12px_28px_rgba(0,0,0,0.82)] whitespace-normal sm:whitespace-nowrap text-[1.9rem] sm:text-4xl md:text-5xl lg:text-[4.25rem] xl:text-[5rem] transition-all duration-900 delay-100"
+                    className={`text-white font-extrabold uppercase text-center mb-5 sm:mb-7 md:mb-8 drop-shadow-[0_10px_28px_rgba(8,14,26,0.78)] transition-all duration-800 delay-100 ${
+                      slide.title.includes(' ')
+                        ? 'coverflow-title-multi max-w-[90%]'
+                        : 'coverflow-title-single whitespace-nowrap max-w-full'
+                    }`}
                   >
                     {slide.title}
                   </h1>
@@ -259,9 +316,9 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
                       opacity: isActive ? 1 : 0,
                       transform: isActive
                         ? 'translate3d(0,0,0) scale(1)'
-                        : 'translate3d(0,32px,0) scale(0.92)',
+                        : 'translate3d(0,24px,0) scale(0.94)',
                     }}
-                    className="transition-all duration-900 delay-200"
+                    className="transition-all duration-800 delay-200"
                   >
                     <button
                       type="button"
@@ -270,9 +327,10 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
                         if (isSwiping.current) return;
                         onEnterCategory(slide.id);
                       }}
-                      className="btn-showroom-hero font-ui px-9 md:px-12 py-2.5 md:py-3.5 text-xs md:text-sm font-semibold tracking-[0.24em] uppercase rounded-xl whitespace-nowrap shrink-0"
+                      className="group btn-showroom-hero font-ui inline-flex items-center gap-2.5 px-8 md:px-11 py-2.5 md:py-3.5 text-xs md:text-sm font-semibold tracking-[0.24em] uppercase rounded-xl whitespace-nowrap shrink-0"
                     >
                       <span>ENTER</span>
+                      <ArrowRight className="relative z-10 w-3.5 h-3.5 md:w-4 md:h-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />
                     </button>
                   </div>
                 </div>
@@ -281,7 +339,7 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
           })}
         </div>
 
-        {/* Right Arrow (aligned to banner centerline & outer margin) */}
+        {/* Right Arrow overlapping directly on top of the right flanking banner */}
         <button
           type="button"
           aria-label="Next category"
@@ -289,7 +347,7 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
             e.stopPropagation();
             goToSlide(currentIndex + 1);
           }}
-          className="btn-showroom-icon backdrop-blur-md absolute right-[2%] sm:right-[2.5%] md:right-[3%] top-1/2 -translate-y-1/2 z-[150] w-10 h-10 md:w-12 md:h-12 rounded-full"
+          className="btn-showroom-icon backdrop-blur-md absolute right-[3.5%] sm:right-[4.5%] md:right-[5.5%] lg:right-[6.5%] top-1/2 -translate-y-1/2 z-[150] w-10 h-10 md:w-12 md:h-12 rounded-full"
         >
           <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
         </button>
@@ -298,7 +356,7 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
       {/* Minimal Architectural Slide Progress Ticks */}
       <div
         aria-label="Slide progress"
-        className="relative z-20 flex items-center justify-center gap-2 pb-1.5 pt-2 shrink-0"
+        className="relative z-20 flex items-center justify-center gap-2 pb-1 pt-2.5 shrink-0"
       >
         {BANNER_SLIDES.map((slide, idx) => {
           const isCurrent = idx === currentIndex;
@@ -315,12 +373,21 @@ export const CoverFlowBanner: React.FC<CoverFlowBannerProps> = ({
               className="group py-2 px-0.5 cursor-pointer focus-visible:outline-none"
             >
               <span
-                className={`block h-[3px] rounded-full transition-all duration-300 ${
+                className={`relative block h-[3px] rounded-full overflow-hidden transition-all duration-300 ${
                   isCurrent
-                    ? 'w-8 bg-[#38bdf8] shadow-[0_0_10px_rgba(4,163,225,0.8)]'
-                    : 'w-2.5 bg-white/28 group-hover:w-5 group-hover:bg-white/65'
+                    ? 'w-10 bg-white/18'
+                    : 'w-2.5 bg-white/22 group-hover:w-5 group-hover:bg-white/48'
                 }`}
-              />
+              >
+                {isCurrent && (
+                  <span
+                    key={`fill-${currentIndex}`}
+                    className={`coverflow-tick-fill block h-full w-full rounded-full bg-gradient-to-r from-[#1478dc] via-[#38a0ff] to-[#7fc4ff] ${
+                      paused || isHoveringActive ? 'is-paused' : ''
+                    }`}
+                  />
+                )}
+              </span>
             </button>
           );
         })}

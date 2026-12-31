@@ -168,22 +168,22 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
   return (
     <>
       {/* Clean Top Bar: lowered slightly for breathing room, zero divider lines */}
-      <header className="fixed top-0 left-0 right-0 z-40 pointer-events-none pt-7 sm:pt-8 md:pt-10 px-[3%]">
+      <header className="animate-exec-down fixed top-0 left-0 right-0 z-40 pointer-events-none pt-7 sm:pt-8 md:pt-10 px-[3%]">
         <div className="flex items-center justify-between gap-4">
           {/* Top-Left Minimal Typographic Wordmark (static, non-interactive) */}
           <div
             aria-label="PAIHO GROUP VIRTUAL SHOWROOM"
-            className="flex items-center gap-3 md:gap-3.5 select-none drop-shadow-[0_1px_10px_rgba(0,0,0,0.45)]"
+            className="flex items-center gap-3 md:gap-3.5 select-none"
           >
             <span
               aria-hidden="true"
-              className="w-[2.5px] h-8 md:h-[38px] rounded-full bg-gradient-to-b from-[#38bdf8] via-[#04a3e1] to-[#04a3e1]/20 shadow-[0_0_10px_rgba(4,163,225,0.45)] shrink-0"
+              className="w-[2.5px] h-8 md:h-[38px] rounded-full bg-gradient-to-b from-[#7fc4ff] via-[#38a0ff] to-[#1478dc]/40 shrink-0"
             />
             <div className="flex flex-col justify-center gap-[5px] md:gap-[6px]">
-              <span className="font-ui text-[17px] md:text-[20px] font-bold tracking-[0.2em] text-white/95 leading-none whitespace-nowrap">
+              <span className="font-ui text-[17px] md:text-[20px] font-bold tracking-[0.2em] text-slate-50 leading-none whitespace-nowrap">
                 PAIHO GROUP
               </span>
-              <span className="font-ui text-[11.5px] md:text-[12.5px] font-medium tracking-[0.26em] text-slate-300/80 leading-none whitespace-nowrap">
+              <span className="font-ui text-[11.5px] md:text-[12.5px] font-medium tracking-[0.26em] text-slate-400 leading-none whitespace-nowrap">
                 VIRTUAL SHOWROOM
               </span>
             </div>
@@ -215,7 +215,7 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
                 <div
                   role="menu"
                   aria-label="Main menu and social links"
-                  className="animate-menu-pop w-[min(86vw,280px)] lg:w-auto max-h-[calc(100dvh-104px)] overflow-y-auto no-scrollbar rounded-2xl bg-[#070d18]/92 lg:bg-transparent backdrop-blur-xl lg:backdrop-blur-none shadow-[0_24px_64px_rgba(0,0,0,0.75)] lg:shadow-none p-3.5 lg:p-0 flex flex-col lg:items-center"
+                  className="animate-menu-pop w-[min(86vw,280px)] lg:w-auto max-h-[calc(100dvh-104px)] overflow-y-auto no-scrollbar rounded-2xl bg-[#0c1118]/94 lg:bg-transparent backdrop-blur-xl lg:backdrop-blur-none shadow-[0_24px_64px_rgba(0,0,0,0.58)] lg:shadow-none border border-white/10 lg:border-0 p-3.5 lg:p-0 flex flex-col lg:items-center"
                 >
                   {/* First Item (Desktop & Mobile): Paiho Three-Wave Emblem -> Official Website */}
                   <a
@@ -234,7 +234,7 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
                         PAIHO Official Website
                       </span>
                     </span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-75" />
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-70" />
                   </a>
                   <a
                     role="menuitem"
@@ -244,12 +244,13 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
                     title="PAIHO Official Website"
                     aria-label="PAIHO Official Website"
                     onClick={() => setSettingsOpen(false)}
-                    className="btn-showroom-icon hidden lg:inline-flex w-10 h-10 rounded-full"
+                    style={{ animationDelay: '20ms' }}
+                    className="animate-menu-item btn-showroom-icon backdrop-blur-md hidden lg:inline-flex w-10 h-10 rounded-full"
                   >
                     <PaihoWaveMark idSuffix="menu-desktop" className="h-[16px] w-auto shrink-0" />
                   </a>
 
-                <div className="my-2.5 lg:my-2 w-full lg:w-6 h-px bg-white/15" />
+                <div className="my-2.5 lg:my-2 w-full lg:w-6 h-px bg-white/12" />
 
                 {/* Mobile & Tablet Portrait: Unified 7 Showroom Categories */}
                 <div className="lg:hidden">
@@ -285,8 +286,8 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
                                 isOpen
                                   ? 'text-white/90'
                                   : isCurrent
-                                  ? 'text-[#38bdf8]'
-                                  : 'text-slate-400'
+                                  ? 'text-[#7fc4ff]'
+                                  : 'text-slate-500'
                               }`}
                             >
                               {String(idx + 1).padStart(2, '0')}
@@ -295,13 +296,13 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
                               {item.title}
                             </span>
                           </span>
-                          <ChevronRight className="w-4 h-4 shrink-0 opacity-70" />
+                          <ChevronRight className="w-4 h-4 shrink-0 opacity-65" />
                         </button>
                       );
                     })}
                   </div>
 
-                  <div className="my-2.5 h-px bg-white/12" />
+                  <div className="my-2.5 h-px bg-white/10" />
 
                   <div className="px-2 pb-2 text-[11px] font-ui font-semibold tracking-[0.14em] uppercase text-slate-400">
                     Social
@@ -323,17 +324,17 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
                       className="btn-showroom-control lg:hidden w-full min-h-[42px] px-3 py-2 rounded-xl flex items-center justify-between gap-3"
                     >
                       <span className="flex items-center gap-3">
-                        <span className="flex items-center justify-center w-5 h-5 text-white/90">
+                        <span className="flex items-center justify-center w-5 h-5 text-slate-200">
                           {item.icon}
                         </span>
                         <span className="font-ui text-xs font-semibold tracking-[0.04em]">
                           {item.label}
                         </span>
                       </span>
-                      <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-65" />
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-60" />
                     </a>
                   ))}
-                  {SOCIAL_LINKS.map((item) => (
+                  {SOCIAL_LINKS.map((item, idx) => (
                     <a
                       key={`rail-${item.label}`}
                       role="menuitem"
@@ -343,7 +344,8 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
                       title={item.label}
                       aria-label={item.label}
                       onClick={() => setSettingsOpen(false)}
-                      className="btn-showroom-icon hidden lg:inline-flex w-10 h-10 rounded-full"
+                      style={{ animationDelay: `${60 + idx * 45}ms` }}
+                      className="animate-menu-item btn-showroom-icon backdrop-blur-md hidden lg:inline-flex w-10 h-10 rounded-full"
                     >
                       {item.icon}
                     </a>
