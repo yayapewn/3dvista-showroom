@@ -1,0 +1,6 @@
+{
+  "name": "PAIHO-SHOWROOM",
+  "description": "PAIHO Interactive 3D Virtual Showroom featuring 3D perspective carousel navigation, spatial hotspots, and product exhibits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
