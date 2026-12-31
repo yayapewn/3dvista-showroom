@@ -1156,7 +1156,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
 
     if (experience.glbChunks && experience.glbChunks.length > 0) {
       dracoLoader = new DRACOLoader();
-      dracoLoader.setDecoderPath('/3dvista/draco/');
+      dracoLoader.setDecoderPath(import.meta.env.BASE_URL + '3dvista/draco/');
       dracoLoader.preload();
 
       const gltfLoader = new GLTFLoader();
@@ -1237,7 +1237,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
       })();
     } else if (experience.glbUrl) {
       dracoLoader = new DRACOLoader();
-      dracoLoader.setDecoderPath('/3dvista/draco/');
+      dracoLoader.setDecoderPath(import.meta.env.BASE_URL + '3dvista/draco/');
       dracoLoader.preload();
 
       const gltfLoader = new GLTFLoader();
@@ -1969,7 +1969,7 @@ export const ThreeShowroomModal: React.FC<ThreeShowroomModalProps> = ({
                     className="w-9 h-9 md:w-11 md:h-11 drop-shadow-[0_4px_12px_rgba(0,0,0,0.7)] group-hover:scale-110 transition-transform"
                     style={{
                       backgroundImage:
-                        'url(/3dvista/media/res_AD118E76_B64A_F871_41E4_11AE2F9498A1_0.webp)',
+                        `url(${import.meta.env.BASE_URL}3dvista/media/res_AD118E76_B64A_F871_41E4_11AE2F9498A1_0.webp)`,
                       backgroundSize: '400% 600%',
                       backgroundPosition: spriteBgPos,
                       backgroundRepeat: 'no-repeat',
