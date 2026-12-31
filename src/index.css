@@ -650,7 +650,7 @@
   /* Responsive 3D CoverFlow Card Sizing (Phone tall 2:3 -> Tablet 4:3 -> Desktop 16:9) */
   .coverflow-stage-card {
     aspect-ratio: 2 / 3;
-    width: min(81vw, 390px, calc((100dvh - 148px) * 0.6667));
+    width: min(83vw, 390px, calc((100dvh - 178px) * 0.6667));
   }
 
   @media (min-width: 640px) {

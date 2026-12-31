@@ -167,23 +167,23 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
 
   return (
     <>
-      {/* Clean Top Bar: balanced compact scale on mobile, airy approved layout on desktop */}
-      <header className="animate-exec-down fixed top-0 left-0 right-0 z-40 pointer-events-none pt-[max(1.1rem,env(safe-area-inset-top))] sm:pt-8 md:pt-10 px-5 sm:px-[3%]">
+      {/* Clean Top Bar: architecturally aligned with banner edges & balanced scale on mobile */}
+      <header className="animate-exec-down fixed top-0 left-0 right-0 z-40 pointer-events-none pt-[max(2.15rem,env(safe-area-inset-top))] sm:pt-8 md:pt-10 px-[8.5%] sm:px-[3%]">
         <div className="flex items-center justify-between gap-3 md:gap-4">
-          {/* Top-Left Minimal Typographic Wordmark (compact balanced ratio on mobile, unchanged on desktop) */}
+          {/* Top-Left Minimal Typographic Wordmark (poised readable scale on mobile, unchanged on desktop) */}
           <div
             aria-label="PAIHO GROUP VIRTUAL SHOWROOM"
-            className="flex items-center gap-2.5 md:gap-3.5 select-none"
+            className="flex items-center gap-3 md:gap-3.5 select-none"
           >
             <span
               aria-hidden="true"
-              className="w-[2px] md:w-[2.5px] h-[27px] md:h-[38px] rounded-full bg-gradient-to-b from-[#7fc4ff] via-[#38a0ff] to-[#1478dc]/40 shrink-0"
+              className="w-[2.5px] h-[34px] md:h-[38px] rounded-full bg-gradient-to-b from-[#7fc4ff] via-[#38a0ff] to-[#1478dc]/45 shrink-0"
             />
-            <div className="flex flex-col justify-center gap-[3.5px] md:gap-[6px]">
-              <span className="font-ui text-[13.5px] sm:text-[16px] md:text-[20px] font-bold tracking-[0.17em] md:tracking-[0.2em] text-slate-50 leading-none whitespace-nowrap">
+            <div className="flex flex-col justify-center gap-[4.5px] md:gap-[6px]">
+              <span className="font-ui text-[15.5px] sm:text-[17px] md:text-[20px] font-bold tracking-[0.18em] md:tracking-[0.2em] text-white leading-none whitespace-nowrap">
                 PAIHO GROUP
               </span>
-              <span className="font-ui text-[8.5px] sm:text-[10.5px] md:text-[12.5px] font-medium tracking-[0.22em] md:tracking-[0.26em] text-slate-400/90 leading-none whitespace-nowrap">
+              <span className="font-ui text-[10px] sm:text-[11px] md:text-[12.5px] font-medium tracking-[0.22em] md:tracking-[0.26em] text-slate-300/85 leading-none whitespace-nowrap">
                 VIRTUAL SHOWROOM
               </span>
             </div>
@@ -199,14 +199,14 @@ export const TopOverlay: React.FC<TopOverlayProps> = ({
               aria-expanded={settingsOpen}
               aria-label={settingsOpen ? 'Close menu' : 'Open menu'}
               onClick={() => setSettingsOpen((v) => !v)}
-              className={`btn-showroom-icon backdrop-blur-md w-9 h-9 md:w-11 md:h-11 rounded-full ${
+              className={`btn-showroom-icon backdrop-blur-md w-10 h-10 md:w-11 md:h-11 rounded-full ${
                 settingsOpen ? 'is-active' : ''
               }`}
             >
               {settingsOpen ? (
-                <X className="w-[18px] h-[18px] md:w-5 md:h-5" />
+                <X className="w-[19px] h-[19px] md:w-5 md:h-5" />
               ) : (
-                <Menu className="w-[18px] h-[18px] md:w-5 md:h-5" />
+                <Menu className="w-[19px] h-[19px] md:w-5 md:h-5" />
               )}
             </button>
 
