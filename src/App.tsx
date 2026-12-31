@@ -24,7 +24,7 @@ export default function App() {
     <main className="relative w-screen h-[100dvh] overflow-hidden bg-[#060911] text-white">
       {/* Real 3DVista Main Showroom Ambient Background */}
       <img
-        src="/3dvista/media/album_9F9BF033_A677_BA21_41D5_C9DE058909D1_0.webp"
+        src={import.meta.env.BASE_URL + '3dvista/media/album_9F9BF033_A677_BA21_41D5_C9DE058909D1_0.webp'}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none opacity-80 scale-[1.02]"
