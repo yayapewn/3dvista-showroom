@@ -124,32 +124,32 @@ export const BANNER_SLIDES: BannerSlide[] = [
   {
     id: 'THE_STORY',
     title: 'THE STORY',
-    image: '/src/assets/images/banner_the_story_1797402284506.jpg',
+    image: import.meta.env.BASE_URL + 'src/assets/images/banner_the_story_1797402284506.jpg',
   },
   {
     id: 'EVERYWHERE',
     title: 'WE ARE EVERYWHERE',
-    image: '/src/assets/images/banner_everywhere_1797402283608.jpg',
+    image: import.meta.env.BASE_URL + 'src/assets/images/banner_everywhere_1797402283608.jpg',
   },
   {
     id: 'SPORTSWEAR',
     title: 'SPORTSWEAR',
-    image: '/src/assets/images/banner_sportswear_1797402283907.jpg',
+    image: import.meta.env.BASE_URL + 'src/assets/images/banner_sportswear_1797402283907.jpg',
   },
   {
     id: 'TRANSPORTATION',
     title: 'TRANSPORTATION',
-    image: '/src/assets/images/banner_transportation_1797402283106.jpg',
+    image: import.meta.env.BASE_URL + 'src/assets/images/banner_transportation_1797402283106.jpg',
   },
   {
     id: 'ELECTRONICS',
     title: 'ELECTRONICS',
-    image: '/src/assets/images/banner_electronics_1797402285100.jpg',
+    image: import.meta.env.BASE_URL + 'src/assets/images/banner_electronics_1797402285100.jpg',
   },
   {
     id: 'HYGIENE',
     title: 'HYGIENE & MEDICAL',
-    image: '/src/assets/images/banner_hygiene_medical_1797402284150.jpg',
+    image: import.meta.env.BASE_URL + 'src/assets/images/banner_hygiene_medical_1797402284150.jpg',
   },
   {
     id: 'CONSUMER',
@@ -186,11 +186,11 @@ export const SHOWROOM_EXPERIENCES: Record<CategoryId, ShowroomExperience> = {
     chineseTitle: 'PAIHO Brand Story Pavilion',
     mode: 'orbit-glb',
     sceneType: 'story',
-    glbUrl: '/3dvista/media/model_0B8C9E2B_189D_9F6E_41B3_0B7AB32BB602/scene.glb',
+    glbUrl: import.meta.env.BASE_URL + '3dvista/media/model_0B8C9E2B_189D_9F6E_41B3_0B7AB32BB602/scene.glb',
     envUrl:
-      '/3dvista/media/model_0B8C9E2B_189D_9F6E_41B3_0B7AB32BB602/bg_F956BA19_EB78_2C2C_4120_13F429798898.jpg',
+      import.meta.env.BASE_URL + '3dvista/media/model_0B8C9E2B_189D_9F6E_41B3_0B7AB32BB602/bg_F956BA19_EB78_2C2C_4120_13F429798898.jpg',
     bgUrl:
-      '/3dvista/media/model_0B8C9E2B_189D_9F6E_41B3_0B7AB32BB602/bg_F2FEBA77_EB59_ECE3_41E2_B265C48BFE7E.jpg',
+      import.meta.env.BASE_URL + '3dvista/media/model_0B8C9E2B_189D_9F6E_41B3_0B7AB32BB602/bg_F2FEBA77_EB59_ECE3_41E2_B265C48BFE7E.jpg',
     initialOrbitCamera: {
       position: orbitFrom3DVista(0.48, 13.2, 0.8, -179.59, 0.03, 48.38),
       lookAt: [0.48, 13.2, 0.8],
@@ -255,7 +255,7 @@ export const SHOWROOM_EXPERIENCES: Record<CategoryId, ShowroomExperience> = {
           title: 'Point 01 · PAIHO Brand Story',
           subtitle: 'Precision Weaving & Technical Materials',
           code: 'STORY-01',
-          imageUrl: '/3dvista/media/res_F9465F88_EEAA_3E66_41D6_ECA7D2B2695F_0.webp',
+          imageUrl: import.meta.env.BASE_URL + '3dvista/media/res_F9465F88_EEAA_3E66_41D6_ECA7D2B2695F_0.webp',
           description:
             'Explore PAIHO precision webbing and sustainable yarn craftsmanship through interactive 3D hotspots. Click empty space to dismiss this card.',
           specs: [
@@ -281,7 +281,7 @@ export const SHOWROOM_EXPERIENCES: Record<CategoryId, ShowroomExperience> = {
           title: 'Point 02 · Circular Textile Innovation',
           subtitle: 'Circular Textile Architecture',
           code: 'STORY-02',
-          imageUrl: '/3dvista/media/res_F410A707_EEAA_4E52_41DF_7D79F5CD4FBD_0.webp',
+          imageUrl: import.meta.env.BASE_URL + '3dvista/media/res_F410A707_EEAA_4E52_41DF_7D79F5CD4FBD_0.webp',
           description:
             'Low-carbon dyeing and mono-material recyclable structures spanning activewear, automotive cabins, and wearable technology.',
           specs: [
@@ -303,19 +303,19 @@ export const SHOWROOM_EXPERIENCES: Record<CategoryId, ShowroomExperience> = {
     mode: 'first-person-glb',
     sceneType: 'sportswear',
     glbChunks: [
-      '/3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part00.bin',
-      '/3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part01.bin',
-      '/3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part02.bin',
-      '/3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part03.bin',
-      '/3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part04.bin',
-      '/3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part05.bin',
-      '/3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part06.bin',
+      import.meta.env.BASE_URL + '3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part00.bin',
+      import.meta.env.BASE_URL + '3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part01.bin',
+      import.meta.env.BASE_URL + '3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part02.bin',
+      import.meta.env.BASE_URL + '3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part03.bin',
+      import.meta.env.BASE_URL + '3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part04.bin',
+      import.meta.env.BASE_URL + '3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part05.bin',
+      import.meta.env.BASE_URL + '3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/scene.part06.bin',
     ],
     glbTotalBytes: 55189364,
     envUrl:
-      '/3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/bg_CF7AF7C7_D4FE_3604_41EA_8D4AE10EDB4C.jpg',
+      import.meta.env.BASE_URL + '3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/bg_CF7AF7C7_D4FE_3604_41EA_8D4AE10EDB4C.jpg',
     bgUrl:
-      '/3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/bg_CF7AF7C7_D4FE_3604_41EA_8D4AE10EDB4C.jpg',
+      import.meta.env.BASE_URL + '3dvista/media/model_810267EA_8FC6_D2BA_41A2_69EE24EB6935/bg_CF7AF7C7_D4FE_3604_41EA_8D4AE10EDB4C.jpg',
     initialFpCamera: {
       x: 3.54,
       y: -15.04,
@@ -342,7 +342,7 @@ export const SHOWROOM_EXPERIENCES: Record<CategoryId, ShowroomExperience> = {
     },
     floatingCard: {
       position: [12.245, -14.683, -0.49],
-      imageUrl: '/3dvista/media/res_3BCA81D9_198C_A52B_41AA_3533E96025E3_0.webp',
+      imageUrl: import.meta.env.BASE_URL + '3dvista/media/res_3BCA81D9_198C_A52B_41AA_3533E96025E3_0.webp',
       label: 'Football Feature Card',
       linkUrl: 'https://www.paiho.com',
     },
@@ -487,7 +487,7 @@ export const SHOWROOM_EXPERIENCES: Record<CategoryId, ShowroomExperience> = {
           title: 'High-Tenacity Nylon Webbing & Boot Lace',
           subtitle: 'High-Tenacity Nylon Webbing & Cordura Lace',
           code: 'SW-MT-01',
-          imageUrl: '/3dvista/media/res_F9465F88_EEAA_3E66_41D6_ECA7D2B2695F_0.webp',
+          imageUrl: import.meta.env.BASE_URL + '3dvista/media/res_F9465F88_EEAA_3E66_41D6_ECA7D2B2695F_0.webp',
           description:
             'Multi-strand nylon 66 weave with hydrophobic UV protection engineered for expedition packs, climbing harnesses, and waterproof alpine boots.',
           specs: [
@@ -517,7 +517,7 @@ export const SHOWROOM_EXPERIENCES: Record<CategoryId, ShowroomExperience> = {
           title: '3D Engineered Fly-Knit Upper & Lock Lace',
           subtitle: 'Engineered Fly-Knit Upper & Anti-Slip Lace',
           code: 'SW-FB-01',
-          imageUrl: '/3dvista/media/res_F9465F88_EEAA_3E66_41D6_ECA7D2B2695F_0.webp',
+          imageUrl: import.meta.env.BASE_URL + '3dvista/media/res_F9465F88_EEAA_3E66_41D6_ECA7D2B2695F_0.webp',
           description:
             'High-containment monofilament jacquard mesh paired with silicone-grip flat laces for responsive touch and arch lockdown on wet turf.',
           specs: [
@@ -547,7 +547,7 @@ export const SHOWROOM_EXPERIENCES: Record<CategoryId, ShowroomExperience> = {
           title: '4-Way Stretch Jacquard Elastic & Bonding Tape',
           subtitle: '4-Way Stretch Jacquard Elastic & Bonding Tape',
           code: 'SW-YG-01',
-          imageUrl: '/3dvista/media/res_F9465F88_EEAA_3E66_41D6_ECA7D2B2695F_0.webp',
+          imageUrl: import.meta.env.BASE_URL + '3dvista/media/res_F9465F88_EEAA_3E66_41D6_ECA7D2B2695F_0.webp',
           description:
             'Ultra-fine nylon blended with high-recovery elastane and low-temp seamless bonding tape for pinch-free, breathable motion support.',
           specs: [
@@ -577,7 +577,7 @@ export const SHOWROOM_EXPERIENCES: Record<CategoryId, ShowroomExperience> = {
           title: 'Quick-Release Micro-Hook & Debris Guard',
           subtitle: 'Micro-Hook Gaiter Closure & TPU Film',
           code: 'SW-TR-01',
-          imageUrl: '/3dvista/media/res_F9465F88_EEAA_3E66_41D6_ECA7D2B2695F_0.webp',
+          imageUrl: import.meta.env.BASE_URL + '3dvista/media/res_F9465F88_EEAA_3E66_41D6_ECA7D2B2695F_0.webp',
           description:
             'Ultra-thin molded hooks paired with stitchless TPU reinforcement block gravel and mud while enabling fast one-handed tension adjustment.',
           specs: [
@@ -607,7 +607,7 @@ export const SHOWROOM_EXPERIENCES: Record<CategoryId, ShowroomExperience> = {
           title: '3D Spacer Mesh & Reflective Heel Loop',
           subtitle: '3D Spacer Mesh & Reflective Heel Webbing',
           code: 'SW-TR-02',
-          imageUrl: '/3dvista/media/res_F9465F88_EEAA_3E66_41D6_ECA7D2B2695F_0.webp',
+          imageUrl: import.meta.env.BASE_URL + '3dvista/media/res_F9465F88_EEAA_3E66_41D6_ECA7D2B2695F_0.webp',
           description:
             'Breathable 3D spacer knit rapidly vents heat and moisture, while high-visibility reflective yarn woven into the heel pull boosts night safety.',
           specs: [
